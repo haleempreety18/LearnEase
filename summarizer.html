@@ -1,0 +1,134 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smart Summarizer | LearnEase Nigeria</title>
+    <meta name="description" content="Summarize lecture notes and PDFs for WAEC, JAMB, and University.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- PDF.js library (Required for PDF summaries) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+</head>
+<body class="tool-page">
+    <!-- LIVE ANNOUNCEMENT BAR -->
+<div class="announcement-bar">
+    <p>🚀 <span>Update:</span> 2026 WAEC New Curriculum Questions added to Exam Hub! <a href="practice.html">Try now →</a></p>
+</div>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar scrolled" id="main-nav">
+        <a href="index.html" class="logo">Learn<span>Ease</span></a>
+        <ul class="nav-links" id="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="summarizer.html">AI Summarizer</a></li>
+            <li><a href="practice.html">Exam Hub</a></li>
+            <li><a href="community.html">Community</a></li>
+            <li><a href="about.html"></a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+            <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </div>
+    </nav>
+
+    <!-- TOOL HERO -->
+    <header class="hero tool-hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>AI Note <span>Summarizer</span></h1>
+            <p>Upload lecture PDFs or paste text. Designed for JSS, SSS, and University Early Birds.</p>
+        </div>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="container">
+        <div class="workspace-card">
+            <div class="workspace-split">
+                <!-- INPUT SIDE -->
+                <div class="pane">
+                    <div class="pane-header">
+                        <span>Input Notes</span>
+                        <span class="status-badge">Tries Left: <b id="tries-count">3</b></span>
+                    </div>
+
+                    <div class="tabs">
+                        <button class="tab-btn active" onclick="switchTab('text')">📝 Text</button>
+                        <button class="tab-btn" onclick="switchTab('pdf')">📁 PDF</button>
+                    </div>
+
+                    <div id="text-container" class="tab-content">
+                        <textarea id="note-input" placeholder="Paste your lecture notes here..."></textarea>
+                    </div>
+
+                    <div id="pdf-container" class="tab-content hidden">
+                        <div class="upload-area">
+                            <span style="font-size: 40px;">📄</span>
+                            <p>Select Lecture PDF</p>
+                            <input type="file" id="pdf-file" accept="application/pdf">
+                        </div>
+                    </div>
+
+                    <div class="action-btns">
+                        <button id="summarize-btn" class="btn-primary">Summarize Now</button>
+                        <button id="clear-btn" class="btn-secondary">Clear</button>
+                    </div>
+                </div>
+
+                <!-- OUTPUT SIDE -->
+                <div class="pane">
+                    <div class="pane-header">Smart Summary</div>
+                    <div id="summary-result" class="result-box">
+                        <div class="empty-msg">Your bullet points will appear here...</div>
+                    </div>
+                    <button id="copy-btn" class="btn-primary hidden" style="margin-top:15px; width:100%; background:#059669;">Copy Summary</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- PREMIUM MODAL (₦500 Lifetime) -->
+    <div id="premium-modal" class="modal-overlay hidden">
+        <div class="gold-card">
+            <div class="gold-icon">👑</div>
+            <h2>Get <span>Lifetime</span> Access</h2>
+            <p>Your free limit is reached. Pay <b>₦500</b> once to unlock unlimited summaries forever!</p>
+            <div class="gold-actions">
+                <a href="https://flutterwave.com/pay/6snerfjlyiw8" target="_blank" class="btn-pay">Pay ₦500 Now</a>
+                <div class="activation-box">
+                    <input type="text" id="unlock-code" placeholder="Enter Code">
+                    <button onclick="checkPremiumCode()" class="btn-activate">Activate</button>
+                </div>
+                <button onclick="closeModal()" class="btn-close">Maybe Later</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- THE PROFESSIONAL FOOTER -->
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="color:white; margin-bottom: 20px;">Learn<span>Ease</span></div>
+                <p>Modernizing Nigerian education through AI. Perfect for WAEC, JAMB, and University students.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="summarizer.html">AI Summarizer</a>
+                <a href="practice.html">Exam Hub</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="about.html">Our Story</a>
+                <a href="mailto:support@learnease.com.ng" style="color:var(--accent)">📧 Email Us</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+        </div>
+        <div cl ass="footer-bottom">
+            &copy; 2026 LearnEase Nigeria. All Rights Reserved. Fully Searchable on Chrome.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

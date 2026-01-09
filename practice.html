@@ -1,0 +1,157 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Practice Hub | LearnEase Nigeria 2026</title>
+    <meta name="description" content="Practice for BECE, WAEC, NECO and JAMB 2026. Real past questions with instant corrections for Nigerian students.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body class="tool-page">
+
+    <!-- LIVE ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">
+        <p>🚀 <span>Update:</span> New 2026 Digital Technologies questions added! <a href="practice.html">Practice now →</a></p>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar scrolled" id="main-nav">
+        <a href="index.html" class="logo">Learn<span>Ease</span></a>
+        <ul class="nav-links" id="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="summarizer.html">Summarizer</a></li>
+            <li><a href="practice.html">Exam Hub</a></li>
+            <li><a href="community.html">Community</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
+    </nav>
+
+    <!-- HUB HERO -->
+    <header class="hero tool-hero" style="height: 35vh; min-height: 280px;">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Exam <span>Success</span> Hub</h1>
+            <p>Targeted CBT Simulator for BECE, WAEC, NECO, and JAMB 2026.</p>
+        </div>
+    </header>
+    <main class="container">
+    <section id="selection-screen">
+        <div class="section-header" style="text-align: left; margin-bottom: 30px;">
+            <h2>Exam <span>Practice</span> Hub</h2>
+            <p id="hub-instruction">Select a category to reveal subjects.</p>
+        </div>
+
+        <div class="accordion-container">
+            <!-- JUNIOR WAEC SECTION -->
+            <div class="exam-group">
+                <button class="accordion-btn" onclick="toggleAccordion('junior-waec')">
+                    <span>🎓 Junior WAEC (BECE)</span>
+                    <i class="arrow">▼</i>
+                </button>
+                <div id="junior-waec" class="panel hidden">
+                    <div class="subject-grid-mini">
+                        <button onclick="startQuiz('BECE_Mathematics')">Mathematics</button>
+                        <button onclick="startQuiz('BECE_English')">English Language</button>
+                        <button onclick="startQuiz('BECE_Science')">Basic Science</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SENIOR WAEC SECTION -->
+            <div class="exam-group">
+                <button class="accordion-btn" onclick="toggleAccordion('senior-waec')">
+                    <span>🏛️ Senior WAEC / NECO</span>
+                    <i class="arrow">▼</i>
+                </button>
+                <div id="senior-waec" class="panel hidden">
+                    <h4 class="dept-label">Science Dept</h4>
+                    <div class="subject-grid-mini">
+                        <button onclick="startQuiz('WAEC_Science_Biology')">Biology (50 Qs)</button> 
+                        <button onclick="startQuiz('WAEC_Science_Chemistry')">chemistry (50 Qs)</button>
+                        <button onclick="startQuiz('WAEC_Science_physcis')">Physics (50 Qs)</button>
+                    </div>
+                    <h4 class="dept-label">Arts Dept</h4>
+                    <div class="subject-grid-mini">
+                        <button onclick="startQuiz('WAEC_Arts_Government')">Government</button>
+                        <button onclick="startQuiz('WAEC_Arts_Literature')">Literature</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JAMB SECTION -->
+            <div class="exam-group">
+                <button class="accordion-btn" onclick="toggleAccordion('jamb-2026')">
+                    <span>⚡ JAMB 2026 (CBT)</span>
+                    <i class="arrow">▼</i>
+                </button>
+                <div id="jamb-2026" class="panel hidden">
+                    <div class="subject-grid-mini">
+                        <button onclick="startQuiz('JAMB_English')">Use of English</button>
+                        <button onclick="startQuiz('JAMB_Physics')">Physics</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUIZ INTERFACE -->
+    <section id="quiz-interface" class="hidden">
+        <div class="quiz-card card">
+            <div class="quiz-meta">
+                <span id="active-subject">Biology</span>
+                <span id="q-progress">1 of 50</span>
+            </div>
+            <div class="progress-bar-bg"><div id="progress-fill" class="progress-fill"></div></div>
+            
+            <h2 id="question-text">Question Loading...</h2>
+            <div id="options-container" class="options-grid"></div>
+
+            <!-- THE EXPLANATION BOX (Hidden until answered) -->
+            <div id="explanation-box" class="explanation-box hidden">
+                <h4>💡 Study Tip:</h4>
+                <p id="explanation-text"></p>
+            </div>
+
+            <div class="quiz-footer">
+                <button id="next-btn" class="btn-primary hidden">Next Question →</button>
+                <div id="premium-lock" class="premium-msg hidden">
+                    🔒 ₦500 to unlock remaining 45 questions.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="result-screen" class="hidden">...</section>
+</main>
+
+     
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-col brand-info">
+                <div class="logo" style="color:white; margin-bottom: 20px;">Learn<span>Ease</span></div>
+                <p>Nigeria's professional AI study hub. Your journey to 2026 excellence starts here.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Exams</h4>
+                <a href="#">Junior WAEC (BECE)</a>
+                <a href="#">Senior WAEC/NECO</a>
+                <a href="#">JAMB 2026</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="about.html">About Us</a>
+                <a href="mailto:limscobeauty18@gmail.com" style="color:var(--accent)">📧 Email Support</a>
+                <p>🇳🇬 Lagos, Nigeria</p>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2026 LearnEase Nigeria. Fully Searchable on Chrome.</div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
